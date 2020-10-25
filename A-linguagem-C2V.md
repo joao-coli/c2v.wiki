@@ -22,7 +22,94 @@ Comandos de definição estão no padrão `atributo: valor` e são, basicamente,
 Atributos disponíveis:
 - **loja** (*obrigatório*): define o nome da loja. Deve receber uma cadeia de caracteres.
 - **titulo** (*obrigatório*): define o nome do produto. Deve receber uma cadeia de caracteres.
-- **preco** (*obrigatório*): define o preço do produto. Deve receber um número.
+- **preco** (*obrigatório*): define o preço do produto. Deve receber um número positivo.
 - **descricao** (*obrigatório*): define a descrição do produto. Deve receber uma cadeia de caracteres.
 - **codigo** (*opcional*): define o código do produto. Deve receber uma cadeia de caracteres.
 - **imagem** (*opcional*): define a imagem para o produto. Deve receber uma cadeia de caracteres contendo um caminho válido para uma imagem do tipo 'jpg', 'jpeg', 'png' ou 'bmp'.
+
+### Comandos de listagem
+Comandos de listagem definem atributos que podem receber uma lista de valores especificados em um determinado padrão. Todos os comandos desse tipo são opcionais. No geral, eles apresentam o seguinte formato:
+
+```
+comando:
+   inicio
+      valor1...
+      valor2...
+      ...
+   fim
+```
+
+Comandos disponíveis:
+- **lojas**: define uma lista de lojas parceiras a serem adicionadas, contendo um nome e um link para seu site. As lojas aparecerão acima do botão 'comprar', quando existirem, e se comportarão como links.  
+    Seus atributos são:
+    + nome: define o nome da loja parceira. Deve receber uma cadeia de caracteres.
+    + site: define a url para o site da loja parceira. Deve receber uma cadeia de caracteres contendo uma url válida.
+    Exemplo:
+        ```
+        lojas:
+          inicio
+            nome "Loja 1" site "http://loja1.com"
+            nome "Loja 2" site "http://loja2.com"
+          fim
+        ```
+- **avaliacoes**: define uma lista de avaliações para o produto, contendo uma nota, uma descrição e um autor. Quando existirem, as avaliações aparecerão abaixo da seção que contém a imagem, título e preço do produto.  
+    Seus atributos são:
+    + nota: define a nota dada pelo avaliador. Deve receber um número entre 0 e 10 (inclusive).
+    + descricao: define o texto da avaliação. Deve receber uma cadeia de caracteres.
+    + autor: define o nome do avaliador. Deve receber uma cadeia de caracteres.
+    Exemplo:
+        ```
+        avaliacoes:
+          inicio
+            nota 8.3 descricao "Opinião sobre o produto" autor "Avaliador 1"
+            nota 9 descricao "Opinião sobre o produto" autor "Avaliador 2"
+          fim
+        ```
+- **sugestoes**: define uma lista de produtos sugeridos, contendo um nome e um preco. Quando existirem, as sugestões aparecerão no rodapé da página.  
+    Seus atributos são:
+    + nome: define o nome do produto sugerido. Deve receber uma cadeia de caracteres.
+    + preco: define o preço do produto sugerido. Deve receber um número positivo.
+    Exemplo:
+        ```
+        sugestoes:
+          inicio
+            nome "Produto 1" preco 1200
+            nome "Produto 2" preco 1399.99
+          fim
+        ```
+- **pagamentos**: define os modos de pagamento aceitos. Quando não informado, o padrão é o modo de pagamento à vista com o valor definido para o preço. O pagamento à vista pode ser redefinido e pode ser declarado ainda um modo com parcelamento.   
+    Os modos possíveis são:
+    + a vista: define o método de pagamento à vista.
+        Atributos:
+        * desconto (*opcional*): valor de desconto a ser aplicado ao preço total. Espera um número referente a um percentual (no mínimo 0 e no máximo 100). Caso não informado, seu valor padrão é 0.
+        Exemplos:  
+        ```
+        pagamentos:
+          inicio
+            a vista
+          fim
+        ```
+        ```
+        pagamentos:
+          inicio
+            a vista desconto 11.2
+          fim
+        ```
+    + parcelado: define o método de pagamento parcelado. O valor de cada parcela é definido pela divisão entre preço e quantidade, por padrão.
+        Atributos:
+        * de (*opcional*): valor mínimo de parcelas. Espera um número inteiro maior que 1. Caso não inserido, seu valor padrão é 2.
+        * ate (*obrigatório*): valor máximo de parcelas. Espera um número inteiro maior que o valor mínimo de parcelas.
+        ```
+        pagamentos:
+          inicio
+            a vista desconto 10
+            parcelado de 4 ate 12
+          fim
+        ```
+        ```
+        pagamentos:
+          inicio
+            parcelado ate 15
+          fim
+        ```
+    Vale ressaltar que cada modo de pagamento pode ser definido uma única vez. Redefini-los implica em erro.
