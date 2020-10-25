@@ -16,7 +16,7 @@ descricao: "Descrição do produto"
 Por padrão, esses são os quatro atributos obrigatórios em todo programa na linguagem C2V. A seção de [comandos](#comandos) apresenta mais informações sobre cada um, bem como lista outros comandos disponíveis dentro da linguagem.
 
 ## Comandos
-Existem dois tipos gerais de comandos dentro da C2V: comandos de definição e comandos de listagem.
+Existem dois tipos gerais de comandos dentro da C2V: comandos de definição e comandos de listagem. Para ambos vale a regra de que um atributo ou listagem deve ser definido apenas uma vez, ocorrendo erro caso uma mesmo atributo tenha duas definições no mesmo arquivo C2V.
 
 ### Comandos de definição
 Comandos de definição estão no padrão `atributo: valor` e são, basicamente, atribuições de valores para atributos. Os valores possíveis são números (inteiros ou de ponto flutuante, como 120.0, por exemplo) ou cadeias de caracteres entre aspas duplas (como "oi", por exemplo).
