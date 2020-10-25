@@ -1,6 +1,7 @@
 # Linguagem
 - [Estrutura](#estrutura)
 - [Comandos](#comandos)
+- [Exemplos](#exemplos)
 
 ## Estrutura
 Um programa na linguagem C2V nada mais é que uma lista de comandos, e cada comando define atributos da página de produto a ser gerada. Como, exemplo, o código abaixo gera uma página contendo o nome da loja, nome do produto, seu preço e sua descrição:
@@ -113,3 +114,6 @@ Comandos disponíveis:
           fim
         ```
     Vale ressaltar que cada modo de pagamento pode ser definido uma única vez. Redefini-los implica em erro.
+
+## Exemplos
+Os exemplos podem ser encontrados no diretório `casos_de_teste/` deste repositório, onde estão separados de acordo com sua corretude. 
