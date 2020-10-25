@@ -26,7 +26,7 @@ Atributos disponíveis:
 - **preco** (*obrigatório*): define o preço do produto. Deve receber um número positivo.
 - **descricao** (*obrigatório*): define a descrição do produto. Deve receber uma cadeia de caracteres.
 - **codigo** (*opcional*): define o código do produto. Deve receber uma cadeia de caracteres.
-- **imagem** (*opcional*): define a imagem para o produto. Deve receber uma cadeia de caracteres contendo um caminho válido para uma imagem do tipo 'jpg', 'jpeg', 'png' ou 'bmp'.
+- **imagem** (*opcional*): define a imagem para o produto. Deve receber uma cadeia de caracteres contendo um caminho válido para uma imagem do tipo 'jpg', 'jpeg', 'png' ou 'bmp'. O caminho para esta imagem será passado ao HTML da forma que foi recebido; portanto, caminhos relativos devem ser relativos ao caminho do arquivo de **saída**. Dê preferência a caminhos absolutos.
 
 ### Comandos de listagem
 Comandos de listagem definem atributos que podem receber uma lista de valores especificados em um determinado padrão. Todos os comandos desse tipo são opcionais. No geral, eles apresentam o seguinte formato:
