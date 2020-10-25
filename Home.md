@@ -1,5 +1,6 @@
 # C2V
 - [Introdução](#introdução)
+- [Contribuição e informações sobre o projeto](#contribuição-e-informações-sobre-o-projeto)
 - [Linguagem](#linguagem)
 - [Execução](#execução)
 - [Saída](#saída)
@@ -8,6 +9,7 @@
 
 ## Introdução
 A linguagem C2V (*Code2Vending* ou Coli2Vitor) foi desenvolvida como trabalho final para a disciplina de Construção de Compiladores 1, ministrada pelo Prof. Dr. Daniel Lucrédio no Bloco C do semestre ENPE 2020/1 na Universidade Federal de São Carlos - UFScar. O objetivo da linguagem é criar uma base para uma página de venda de um produto a partir de uma série de comandos simples, que podem estar dispostos em qualquer ordem.
+Há um [vídeo explicativo](https://www.youtube.com/watch?v=1Bm8OLrl7xw) breve disponível no Youtube que passa pelo principais pontos deste projeto.
 
 ## Contribuição e informações sobre o projeto
 Informações como a estrutura do transpilador e informações sobre o código podem ser encontradas na [página do projeto](https://github.com/joao-coli/c2v/wiki/Sobre-o-projeto), de forma a auxiliar aqueles que desejarem contribuir de alguma maneira.
